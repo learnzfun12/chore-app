@@ -1,23 +1,8 @@
-import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../supabase';
 import type { Chore, ChoreRecurrence } from '../../types/domain';
 
 export function useChores() {
-  const queryClient = useQueryClient();
-
-  useEffect(() => {
-    const channel = supabase
-      .channel('chores-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'chores' }, () => {
-        queryClient.invalidateQueries({ queryKey: ['chores'] });
-      })
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [queryClient]);
-
   return useQuery({
     queryKey: ['chores'],
     queryFn: async (): Promise<Chore[]> => {

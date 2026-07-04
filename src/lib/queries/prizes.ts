@@ -1,23 +1,8 @@
-import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../supabase';
 import type { FulfillmentType, Prize } from '../../types/domain';
 
 export function usePrizes() {
-  const queryClient = useQueryClient();
-
-  useEffect(() => {
-    const channel = supabase
-      .channel('prizes-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'prizes' }, () => {
-        queryClient.invalidateQueries({ queryKey: ['prizes'] });
-      })
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [queryClient]);
-
   return useQuery({
     queryKey: ['prizes'],
     queryFn: async (): Promise<Prize[]> => {
