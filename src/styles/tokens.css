@@ -1,0 +1,30 @@
+:root {
+  --bg: #F4F7F2;
+  --ink: #16302C;
+  --ink-soft: #4C645F;
+  --card: #FFFFFF;
+  --mint: #DCEDE3;
+  --line: #CFDDD5;
+  --gold: #E8AC3E;
+  --gold-deep: #C98C1F;
+  --coral: #E85D42;
+  --coral-deep: #C74228;
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #E9F0EB 0%, #F4F7F2 40%);
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+}
